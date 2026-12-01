@@ -186,6 +186,7 @@ internal object SessionManager {
         val config = ConfigResponse.create(JSONObject(configString))
 
         if (!config.exceptionReportDisabled) ExceptionManager.start()
+        if (config.exceptionReportDisabled) AnrManager.stop() else AnrManager.start()
         if (!config.eventLoggingDisabled) EventManager.start()
 
         LogManager.config(config)
