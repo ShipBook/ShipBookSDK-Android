@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- ControlPlaneTest answers the SDK from a plain-http server inside the test. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <application android:usesCleartextTraffic="true" />
+    <application android:usesCleartextTraffic="true">
+        <!-- AnrManagerTest needs a screen: the watchdog only runs while the app shows one. -->
+        <activity android:name="io.shipbook.shipbooksdk.AnrManagerTest$CheckoutActivity" android:exported="false" />
+    </application>
 </manifest>
