@@ -163,6 +163,7 @@ internal object SessionManager {
                     }
                     completion?.invoke(loginResponse.sessionUrl)
                     LogManager.config(loginResponse.config)
+                    VitalManager.config(loginResponse.config)
                     StorageManager.setString(CONFIG_KEY, loginResponse.config.toJson().toString())
                     InternalEventBus.emitSessionEvent(SessionEvent.Connected)
                 }
@@ -187,6 +188,7 @@ internal object SessionManager {
 
         if (!config.exceptionReportDisabled) ExceptionManager.start()
         if (!config.eventLoggingDisabled) EventManager.start()
+        VitalManager.config(config)
 
         LogManager.config(config)
     }

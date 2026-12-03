@@ -34,6 +34,7 @@ abstract class BaseLog(val type: String,
                 "configEvent" -> ConfigEvent.create(json, orderId, time, threadInfo)
                 "actionEvent" -> ActionEvent.create(json, orderId, time, threadInfo)
                 "screenEvent" -> ScreenEvent.create(json, orderId, time, threadInfo)
+                "vitalEvent" -> VitalEvent.create(json, orderId, time, threadInfo)
                 "exception" -> Exception.create(json, orderId, time, threadInfo)
                 else -> throw Error("There doesn't exist this type")
             }
