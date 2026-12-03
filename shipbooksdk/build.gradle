@@ -28,6 +28,10 @@ android {
         buildConfig = true
     }
     namespace 'io.shipbook.shipbooksdk'
+    testOptions {
+        // Every row reads the thread's Looper as it is built, and the JVM stubs of android.jar throw on it.
+        unitTests.returnDefaultValues = true
+    }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8

@@ -14,7 +14,9 @@ import org.json.JSONObject
 internal data class ConfigResponse(val appenders: List<AppenderResponse>,
                                    val loggers: List<LoggerResponse>,
                                    val eventLoggingDisabled: Boolean = false,
-                                   val exceptionReportDisabled: Boolean = false): BaseObj {
+                                   val exceptionReportDisabled: Boolean = false,
+                                   // What the answer said about this device being chosen for monitoring; null when it said nothing.
+                                   val monitoringChosen: Boolean? = null): BaseObj {
     companion object {
         fun create(json: JSONObject): ConfigResponse {
             val appendersArray = json.getJSONArray("appenders")
@@ -32,7 +34,8 @@ internal data class ConfigResponse(val appenders: List<AppenderResponse>,
             }
             val eventLoggingDisabled = json.optBoolean("eventLoggingDisabled")
             val exceptionReportDisabled = json.optBoolean("exceptionReportDisabled")
-            return ConfigResponse(appenders, loggers, eventLoggingDisabled, exceptionReportDisabled)
+            val monitoringChosen = json.optJSONObject("monitoring")?.opt("chosen") as? Boolean
+            return ConfigResponse(appenders, loggers, eventLoggingDisabled, exceptionReportDisabled, monitoringChosen)
         }
     }
 
@@ -52,6 +55,7 @@ internal data class ConfigResponse(val appenders: List<AppenderResponse>,
 
         json.put("eventLoggingDisabled", eventLoggingDisabled)
         json.put("exceptionReportDisabled", exceptionReportDisabled)
+        json.put("monitoring", JSONObject().put("chosen", monitoringChosen))
         return json
     }
 

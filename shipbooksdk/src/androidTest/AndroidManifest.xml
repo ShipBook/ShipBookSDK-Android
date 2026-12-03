@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- ControlPlaneTest answers the SDK from a plain-http server inside the test. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <application android:usesCleartextTraffic="true" />
+    <application android:usesCleartextTraffic="true">
+        <!-- VitalCaptureTest needs a screen: vitals are measured on real activities and their frames. -->
+        <activity android:name="io.shipbook.shipbooksdk.VitalCaptureTest$ShopActivity" android:exported="false" />
+    </application>
 </manifest>
