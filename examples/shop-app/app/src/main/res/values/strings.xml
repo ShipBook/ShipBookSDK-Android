@@ -7,5 +7,10 @@
     <string name="address">%1$s, %2$s</string>
     <string name="total">Total</string>
     <string name="track_order">Track order</string>
+    <string name="buy_again">Buy again</string>
+    <string name="added_to_cart">Added to your cart</string>
+    <string name="cart">Cart</string>
+    <string name="cart_empty">Your cart is empty</string>
+    <string name="quantity">Quantity: %1$d</string>
     <string name="arriving">Arriving today at %1$s</string>
 </resources>

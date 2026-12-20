@@ -15,10 +15,20 @@ android {
         applicationId 'io.shipbook.examples.shop'
         minSdk 26
         targetSdk 34
-        versionCode 12
-        versionName '2.4.0'
         buildConfigField 'String', 'SHIPBOOK_APP_ID', "\"${localProps.getProperty('SHIPBOOK_APP_ID', '')}\""
         buildConfigField 'String', 'SHIPBOOK_APP_KEY', "\"${localProps.getProperty('SHIPBOOK_APP_KEY', '')}\""
+    }
+
+    flavorDimensions = ['release']
+    productFlavors {
+        v240 {
+            versionCode 12
+            versionName '2.4.0'
+        }
+        v250 {
+            versionCode 13
+            versionName '2.5.0'
+        }
     }
 
     buildFeatures {
@@ -35,8 +45,9 @@ android {
 }
 
 dependencies {
-    implementation 'io.shipbook:shipbooksdk:1.10.0'
+    implementation 'io.shipbook:shipbooksdk:2.0.0'
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'com.google.android.material:material:1.12.0'
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
 }
