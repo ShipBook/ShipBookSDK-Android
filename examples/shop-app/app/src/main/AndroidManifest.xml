@@ -17,6 +17,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".OrderActivity" android:exported="false" />
+        <activity android:name=".CartActivity" android:exported="false" android:label="@string/cart" />
     </application>
 
 </manifest>

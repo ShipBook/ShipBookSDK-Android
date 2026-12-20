@@ -29,6 +29,10 @@ class OrderActivity : AppCompatActivity() {
             val destination = order.address!!
             findViewById<TextView>(R.id.tracking).text = getString(R.string.arriving, destination.street)
         }
+        findViewById<Button>(R.id.buyAgain).setOnClickListener {
+            Cart(this).add(order)
+            findViewById<TextView>(R.id.tracking).setText(R.string.added_to_cart)
+        }
     }
 
     companion object {

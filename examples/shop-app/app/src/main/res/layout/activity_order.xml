@@ -53,6 +53,16 @@
         android:text="@string/track_order"
         android:textSize="16sp" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buyAgain"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:padding="14dp"
+        android:text="@string/buy_again"
+        android:textSize="16sp" />
+
     <TextView
         android:id="@+id/tracking"
         android:layout_width="wrap_content"
